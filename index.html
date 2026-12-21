@@ -1,415 +1,112 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080e19">
-<title>Football Live 976 - Le football partout</title>
-
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: #080e19;
-  color: white;
-  min-height: 100vh;
-}
-
-header {
-  background: #101b2c;
-  border-bottom: 3px solid #20e66b;
-  padding: 25px 15px;
-  text-align: center;
-}
-
-header h1 {
-  color: #20e66b;
-  font-size: 30px;
-}
-
-header p {
-  margin-top: 10px;
-  color: #cbd5e1;
-}
-
-nav {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 18px 10px;
-  background: #111d30;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-
-nav button {
-  background: #24334b;
-  border: none;
-  padding: 12px 19px;
-  border-radius: 8px;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-nav button:hover,
-nav button.active {
-  background: #20e66b;
-  color: #07120b;
-}
-
-.container {
-  width: 92%;
-  max-width: 1000px;
-  margin: 30px auto;
-}
-
-.page {
-  display: none;
-}
-
-.page.active {
-  display: block;
-}
-
-.welcome {
-  background: linear-gradient(120deg, #123c2a, #15243b);
-  padding: 35px 20px;
-  border-radius: 15px;
-  text-align: center;
-  margin-bottom: 30px;
-}
-
-.welcome h2 {
-  color: #20e66b;
-  margin-bottom: 15px;
-  font-size: 27px;
-}
-
-.welcome p {
-  line-height: 1.7;
-  color: #e2e8f0;
-}
-
-h2.section-title {
-  color: #20e66b;
-  margin-bottom: 20px;
-}
-
-.card {
-  background: #142238;
-  border: 1px solid #263b55;
-  padding: 22px;
-  margin-bottom: 18px;
-  border-radius: 12px;
-}
-
-.card h3 {
-  margin-bottom: 12px;
-  font-size: 20px;
-}
-
-.card p {
-  color: #cbd5e1;
-  line-height: 1.6;
-  margin-bottom: 12px;
-}
-
-.tag {
-  display: inline-block;
-  background: #193d2b;
-  color: #20e66b;
-  padding: 5px 10px;
-  border-radius: 5px;
-  font-size: 12px;
-  margin-bottom: 12px;
-}
-
-.link {
-  display: inline-block;
-  background: #20e66b;
-  color: #07120b;
-  text-decoration: none;
-  font-weight: bold;
-  padding: 11px 16px;
-  border-radius: 7px;
-  margin: 5px 5px 5px 0;
-}
-
-.link:hover {
-  background: #12c85a;
-}
-
-.official {
-  background: #253b58;
-  color: white;
-}
-
-.notice {
-  background: #273248;
-  border-left: 4px solid #20e66b;
-  padding: 15px;
-  border-radius: 7px;
-  color: #cbd5e1;
-  line-height: 1.6;
-  margin-top: 20px;
-}
-
-footer {
-  text-align: center;
-  padding: 25px 10px;
-  margin-top: 50px;
-  background: #101b2c;
-  color: #9ca3af;
-  line-height: 1.8;
-  font-size: 13px;
-}
-
-@media(max-width: 600px) {
-  header h1 {
-    font-size: 24px;
-  }
-
-  nav {
-    gap: 6px;
-  }
-
-  nav button {
-    padding: 10px 12px;
-    font-size: 13px;
-  }
-
-  .welcome h2 {
-    font-size: 22px;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b16">
+  <title>FOOTBALL LIVE 976</title>
+  <style>
+    :root{--bg:#071b16;--panel:#102820;--panel2:#17372c;--green:#39d98a;--text:#f4fff8;--muted:#a9c2b5;--line:#28503f}
+    *{box-sizing:border-box} body{margin:0;background:linear-gradient(180deg,#071b16,#0b211a 55%,#071b16);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+    header{padding:24px 18px 18px;background:radial-gradient(circle at 85% 0%,#1b6344 0,transparent 42%),#071b16;border-bottom:1px solid var(--line)}
+    .wrap{max-width:980px;margin:auto}.brand{display:flex;align-items:center;gap:12px}.ball{font-size:30px}.brand h1{font-size:22px;margin:0;letter-spacing:1px}.brand p{margin:5px 0 0;color:var(--muted);font-size:12px}
+    .hero{padding:22px 0 8px}.hero h2{font-size:26px;margin:0 0 8px}.hero p{margin:0;color:var(--muted);line-height:1.5}
+    nav{display:flex;gap:8px;overflow-x:auto;padding:13px 16px;background:#0b211a;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+    nav button{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:11px 15px;border-radius:22px;font-weight:bold}
+    nav button.active{background:var(--green);color:#062016;border-color:var(--green)}
+    main{max-width:980px;margin:auto;padding:20px 16px 45px}.page{display:none}.page.active{display:block}
+    h2.section{font-size:20px;margin:5px 0 14px}.sub{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+    .card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:17px}
+    .card h3{margin:0 0 8px;font-size:17px}.card p{margin:0 0 13px;color:var(--muted);font-size:13px;line-height:1.5}
+    a.link{display:inline-block;color:#061b12;background:var(--green);text-decoration:none;font-weight:bold;padding:10px 13px;border-radius:9px;font-size:13px}
+    a.secondary{background:transparent;color:var(--green);border:1px solid var(--green)}
+    .notice{border:1px solid #6b5830;background:#2c2617;color:#ffe7a7;border-radius:12px;padding:14px;font-size:13px;line-height:1.5;margin:16px 0}
+    .match{display:flex;justify-content:space-between;align-items:center;gap:12px}.match strong{font-size:14px}.tag{font-size:11px;color:var(--green);border:1px solid var(--line);padding:5px 8px;border-radius:20px;white-space:nowrap}
+    .quick{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.quick a{flex:1;min-width:130px;text-align:center}
+    footer{text-align:center;color:var(--muted);font-size:12px;padding:20px;border-top:1px solid var(--line)}
+    @media(min-width:650px){header{padding-top:30px}.hero h2{font-size:32px}}
+  </style>
 </head>
-
 <body>
-
-<header>
-  <h1>⚽ FOOTBALL LIVE 976</h1>
-  <p>Le football partout, avec Mayotte dans le cœur 🇾🇹</p>
-</header>
-
-<nav>
-  <button class="active" onclick="showPage('accueil',this)">Accueil</button>
-  <button onclick="showPage('matchs',this)">Matchs</button>
-  <button onclick="showPage('competitions',this)">Compétitions</button>
-  <button onclick="showPage('direct',this)">Direct</button>
+<header><div class="wrap">
+  <div class="brand"><div class="ball">⚽</div><div><h1>FOOTBALL LIVE 976</h1><p>Le football, partout avec vous • Mayotte</p></div></div>
+  <div class="hero"><h2>Le rendez-vous des passionnés</h2><p>Retrouvez les compétitions, les classements, les résultats et les accès aux diffusions officielles.</p></div>
+</div></header>
+<nav aria-label="Navigation principale">
+  <button class="active" data-page="accueil">Accueil</button>
+  <button data-page="matchs">Matchs & résultats</button>
+  <button data-page="competitions">Compétitions</button>
+  <button data-page="classements">Classements</button>
+  <button data-page="direct">Voir en direct</button>
 </nav>
-
-<main class="container">
-
-  <!-- ACCUEIL -->
+<main>
   <section id="accueil" class="page active">
-
-    <div class="welcome">
-      <h2>Bienvenue sur Football Live 976</h2>
-      <p>
-        Retrouve les grandes compétitions européennes
-        au même endroit.
-      </p>
-      <p>🏆 Ligue des champions · Ligue 1 · Liga</p>
+    <h2 class="section">Bienvenue sur FOOTBALL LIVE 976</h2>
+    <p class="sub">Un espace simple pour suivre les grandes compétitions européennes depuis votre téléphone.</p>
+    <div class="grid">
+      <article class="card"><h3>⚽ Matchs & résultats</h3><p>Consultez les calendriers et les scores publiés par les sites officiels.</p><a class="link" href="#matchs" data-go="matchs">Voir les matchs</a></article>
+      <article class="card"><h3>🏆 Classements</h3><p>Accédez aux classements des championnats et des compétitions européennes.</p><a class="link" href="#classements" data-go="classements">Voir les classements</a></article>
+      <article class="card"><h3>📺 Diffusions officielles</h3><p>Trouvez les plateformes qui proposent légalement les rencontres et les programmes gratuits disponibles.</p><a class="link" href="#direct" data-go="direct">Accéder au direct</a></article>
     </div>
-
-    <h2 class="section-title">⚽ Ton espace football</h2>
-
-    <div class="card">
-      <h3>📺 Retransmissions officielles</h3>
-      <p>
-        Accède aux plateformes officielles pour regarder
-        les rencontres en direct.
-      </p>
-      <button class="link" onclick="showPage('direct')">
-        Voir les diffuseurs
-      </button>
-    </div>
-
-    <div class="card">
-      <h3>🏆 Les compétitions</h3>
-      <p>
-        Retrouve les principaux championnats et compétitions
-        européennes.
-      </p>
-      <button class="link" onclick="showPage('competitions')">
-        Découvrir
-      </button>
-    </div>
-
+    <div class="notice"><strong>À savoir :</strong> le site est gratuit à consulter. Les matchs soumis à des droits TV peuvent toutefois nécessiter un abonnement auprès du diffuseur. Nous ne proposons pas de flux pirates.</div>
   </section>
 
-  <!-- MATCHS -->
   <section id="matchs" class="page">
-
-    <h2 class="section-title">⚽ Matchs</h2>
-
-    <div class="card">
-      <h3>📅 Programme des rencontres</h3>
-      <p>
-        Consulte les prochains matchs, les horaires,
-        les résultats et les informations officielles.
-      </p>
-      <a class="link official"
-         href="https://www.uefa.com/uefachampionsleague/fixtures-results/"
-         target="_blank" rel="noopener noreferrer">
-        Matchs UEFA
-      </a>
-      <a class="link official"
-         href="https://www.ligue1.com/"
-         target="_blank" rel="noopener noreferrer">
-        Matchs Ligue 1
-      </a>
-      <a class="link official"
-         href="https://www.laliga.com/"
-         target="_blank" rel="noopener noreferrer">
-        Matchs Liga
-      </a>
+    <h2 class="section">Matchs & résultats</h2>
+    <p class="sub">Ouvrez les calendriers et résultats officiels pour consulter les rencontres à jour. Les scores ne sont pas encore récupérés automatiquement dans cette première version.</p>
+    <div class="grid">
+      <article class="card"><div class="match"><h3>Ligue 1</h3><span class="tag">France</span></div><p>Calendrier, résultats et actualités du championnat français.</p><a class="link" href="https://ligue1.com/" target="_blank" rel="noopener">Voir les matchs</a></article>
+      <article class="card"><div class="match"><h3>LaLiga</h3><span class="tag">Espagne</span></div><p>Rencontres et résultats du championnat espagnol.</p><a class="link" href="https://www.laliga.com/en-GB/laliga-easports/results" target="_blank" rel="noopener">Voir les résultats</a></article>
+      <article class="card"><div class="match"><h3>Ligue des champions</h3><span class="tag">Europe</span></div><p>Calendrier, résultats et actualités de la compétition.</p><a class="link" href="https://www.uefa.com/uefachampionsleague/fixtures-results/" target="_blank" rel="noopener">Voir les matchs</a></article>
     </div>
-
-    <div class="notice">
-      Les programmes et résultats sont consultables
-      auprès des sites officiels des compétitions.
-    </div>
-
   </section>
 
-  <!-- COMPETITIONS -->
   <section id="competitions" class="page">
-
-    <h2 class="section-title">🏆 Compétitions</h2>
-
-    <div class="card">
-      <span class="tag">EUROPE</span>
-      <h3>🏆 Ligue des champions</h3>
-      <p>La plus grande compétition européenne des clubs.</p>
-      <a class="link official"
-         href="https://www.uefa.com/uefachampionsleague/"
-         target="_blank" rel="noopener noreferrer">
-        Site officiel UEFA ↗
-      </a>
+    <h2 class="section">Compétitions</h2>
+    <p class="sub">Choisissez une compétition pour retrouver les informations sur son site officiel.</p>
+    <div class="grid">
+      <article class="card"><h3>🇫🇷 Ligue 1</h3><p>Le championnat de France.</p><a class="link" href="https://ligue1.com/" target="_blank" rel="noopener">Site officiel</a></article>
+      <article class="card"><h3>🇪🇸 LaLiga</h3><p>Le championnat d'Espagne.</p><a class="link" href="https://www.laliga.com/en-GB" target="_blank" rel="noopener">Site officiel</a></article>
+      <article class="card"><h3>⭐ Ligue des champions</h3><p>La grande compétition européenne des clubs.</p><a class="link" href="https://www.uefa.com/uefachampionsleague/" target="_blank" rel="noopener">Site officiel UEFA</a></article>
     </div>
-
-    <div class="card">
-      <span class="tag">FRANCE</span>
-      <h3>🇫🇷 Ligue 1</h3>
-      <p>Retrouve le championnat français.</p>
-      <a class="link official"
-         href="https://www.ligue1.com/"
-         target="_blank" rel="noopener noreferrer">
-        Site officiel Ligue 1 ↗
-      </a>
-    </div>
-
-    <div class="card">
-      <span class="tag">ESPAGNE</span>
-      <h3>🇪🇸 Liga espagnole</h3>
-      <p>Retrouve les grands clubs du championnat espagnol.</p>
-      <a class="link official"
-         href="https://www.laliga.com/"
-         target="_blank" rel="noopener noreferrer">
-        Site officiel Liga ↗
-      </a>
-    </div>
-
   </section>
 
-  <!-- DIRECT -->
+  <section id="classements" class="page">
+    <h2 class="section">Classements</h2>
+    <p class="sub">Les classements sont consultables sur les pages officielles afin d'éviter d'afficher des données périmées.</p>
+    <div class="grid">
+      <article class="card"><h3>Ligue 1</h3><p>Classement du championnat de France.</p><a class="link" href="https://ligue1.com/" target="_blank" rel="noopener">Consulter</a></article>
+      <article class="card"><h3>LaLiga</h3><p>Classement du championnat d'Espagne.</p><a class="link" href="https://www.laliga.com/en-GB/laliga-easports/standing" target="_blank" rel="noopener">Consulter</a></article>
+      <article class="card"><h3>Ligue des champions</h3><p>Classement et phase de ligue UEFA.</p><a class="link" href="https://www.uefa.com/uefachampionsleague/standings/" target="_blank" rel="noopener">Consulter</a></article>
+    </div>
+  </section>
+
   <section id="direct" class="page">
-
-    <h2 class="section-title">📺 Retransmissions officielles</h2>
-
-    <div class="card">
-      <span class="tag">LIGUE DES CHAMPIONS</span>
-      <h3>🏆 UEFA</h3>
-      <p>Diffuseur officiel en France : CANAL+.</p>
-      <a class="link"
-         href="https://www.canalplus.com/"
-         target="_blank" rel="noopener noreferrer">
-        Regarder sur CANAL+ ↗
-      </a>
+    <h2 class="section">Voir en direct</h2>
+    <p class="sub">Retrouvez les diffuseurs et leurs programmes. La disponibilité dépend des droits TV en vigueur et du pays depuis lequel vous regardez.</p>
+    <div class="grid">
+      <article class="card"><h3>Ligue 1</h3><p>Informations officielles sur les diffusions du championnat français.</p><a class="link" href="https://ligue1.com/" target="_blank" rel="noopener">Voir les diffusions</a></article>
+      <article class="card"><h3>Ligue des champions</h3><p>Informations UEFA et diffuseurs officiels selon votre pays.</p><a class="link" href="https://www.uefa.com/uefachampionsleague/news/" target="_blank" rel="noopener">Infos officielles</a></article>
+      <article class="card"><h3>LaLiga</h3><p>Consultez les informations officielles pour regarder LaLiga.</p><a class="link" href="https://www.laliga.com/en-GB/where-to-watch-laliga" target="_blank" rel="noopener">Où regarder LaLiga</a></article>
+      <article class="card"><h3>Vidéos & résumés</h3><p>Retrouvez des vidéos publiées par les chaînes et organisateurs officiels.</p><a class="link" href="https://www.youtube.com/@UEFA" target="_blank" rel="noopener">Chaîne officielle UEFA</a></article>
     </div>
-
-    <div class="card">
-      <span class="tag">LIGUE 1</span>
-      <h3>🇫🇷 Ligue 1</h3>
-      <p>Diffuseur officiel : Ligue 1+.</p>
-      <a class="link"
-         href="https://www.ligue1plus.fr/"
-         target="_blank" rel="noopener noreferrer">
-        Regarder sur Ligue 1+ ↗
-      </a>
-    </div>
-
-    <div class="card">
-      <span class="tag">LIGA ESPAGNOLE</span>
-      <h3>🇪🇸 Liga</h3>
-      <p>Diffuseurs en France : DAZN et Disney+.</p>
-      <a class="link"
-         href="https://www.dazn.com/fr-FR/home"
-         target="_blank" rel="noopener noreferrer">
-        Regarder sur DAZN ↗
-      </a>
-      <a class="link"
-         href="https://www.disneyplus.com/fr-fr"
-         target="_blank" rel="noopener noreferrer">
-        Regarder sur Disney+ ↗
-      </a>
-    </div>
-
-    <div class="notice">
-      🔒 Football Live 976 est un portail d'accès aux
-      diffuseurs officiels. Les vidéos sont hébergées
-      et diffusées uniquement par les plateformes
-      détentrices des droits.
-      Un abonnement peut être nécessaire.
-    </div>
-
+    <div class="notice"><strong>Important :</strong> cette version ne diffuse pas elle-même les matchs en vidéo. Elle renvoie vers des sources officielles. Un match payant restera soumis aux conditions du diffuseur.</div>
   </section>
-
 </main>
-
-<footer>
-  ⚽ FOOTBALL LIVE 976 © 2026<br>
-  Espace privé de football – Mayotte 🇾🇹<br>
-  Portail indépendant, non affilié aux diffuseurs.
-</footer>
-
+<footer>FOOTBALL LIVE 976 • Projet indépendant de fans • Respect des droits de diffusion</footer>
 <script>
-function showPage(pageId, button) {
-
-  document.querySelectorAll('.page').forEach(page => {
-    page.classList.remove('active');
-  });
-
-  document.getElementById(pageId).classList.add('active');
-
-  document.querySelectorAll('nav button').forEach(btn => {
-    btn.classList.remove('active');
-  });
-
-  if (button) {
-    button.classList.add('active');
-  } else {
-    document.querySelectorAll('nav button').forEach(btn => {
-      if (btn.getAttribute('onclick').includes(pageId)) {
-        btn.classList.add('active');
-      }
-    });
+  const buttons = document.querySelectorAll('nav button');
+  const pages = document.querySelectorAll('.page');
+  function showPage(id) {
+    pages.forEach(page => page.classList.toggle('active', page.id === id));
+    buttons.forEach(button => button.classList.toggle('active', button.dataset.page === id));
+    window.scrollTo({top: 0, behavior: 'smooth'});
   }
-
-  window.scrollTo({top: 0, behavior: 'smooth'});
-}
+  buttons.forEach(button => button.addEventListener('click', () => showPage(button.dataset.page)));
+  document.querySelectorAll('[data-go]').forEach(link => link.addEventListener('click', event => {
+    event.preventDefault(); showPage(link.dataset.go);
+  }));
 </script>
-
 </body>
 </html>
