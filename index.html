@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Football Live 976</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #080e19;
+      color: white;
+    }
+    header {
+      padding: 22px 16px;
+      background: #101c30;
+      border-bottom: 2px solid #20d68a;
+      text-align: center;
+    }
+    header h1 { margin: 0; color: #20d68a; }
+    header p { color: #aab8ca; }
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 15px;
+      background: #111b2b;
+    }
+    button {
+      padding: 11px 16px;
+      border: 0;
+      border-radius: 8px;
+      background: #203047;
+      color: white;
+      cursor: pointer;
+    }
+    button.active, button:hover {
+      background: #20b879;
+      color: #06140e;
+    }
+    main {
+      max-width: 850px;
+      margin: auto;
+      padding: 20px;
+    }
+    .welcome {
+      background: linear-gradient(135deg,#123b35,#17253d);
+      padding: 24px;
+      border-radius: 14px;
+      margin-bottom: 22px;
+    }
+    .match {
+      background: #142137;
+      padding: 18px;
+      border-radius: 12px;
+      margin: 12px 0;
+      border: 1px solid #293a52;
+    }
+    .competition { color: #20d68a; font-size: 13px; }
+    .teams {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 15px 0;
+      font-weight: bold;
+    }
+    .score { font-size: 20px; color: #20d68a; }
+    .status { color: #aab8ca; font-size: 13px; }
+    .official {
+      display: inline-block;
+      margin-top: 10px;
+      color: #20d68a;
+      text-decoration: none;
+    }
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #8b9bb1;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>⚽ FOOTBALL LIVE 976</h1>
+  <p>Le football partout, avec Mayotte dans le cœur 🇾🇹</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showTab('accueil',this)">Accueil</button>
+  <button onclick="showTab('matchs',this)">Matchs</button>
+  <button onclick="showTab('competitions',this)">Compétitions</button>
+  <button onclick="showTab('direct',this)">Direct</button>
+</nav>
+
+<main>
+  <section id="accueil">
+    <div class="welcome">
+      <h2>Bienvenue sur Football Live 976</h2>
+      <p>Retrouve les grandes compétitions européennes au même endroit.</p>
+      <p>🏆 Ligue des champions · Ligue 1 · Liga</p>
+    </div>
+    <h2>⚽ Ton espace football</h2>
+    <p>Consulte les matchs, les résultats et les informations football.</p>
+  </section>
+
+  <section id="matchs" class="hidden">
+    <h2>📅 Les matchs</h2>
+    <div id="matchList"></div>
+  </section>
+
+  <section id="competitions" class="hidden">
+    <h2>🏆 Compétitions</h2>
+    <div class="match">🇪🇺 Ligue des champions</div>
+    <div class="match">🇫🇷 Ligue 1</div>
+    <div class="match">🇪🇸 Liga espagnole</div>
+  </section>
+
+  <section id="direct" class="hidden">
+    <h2>📺 Retransmissions officielles</h2>
+    <div class="match">
+      <h3>UEFA</h3>
+      <a class="official" href="https://www.uefa.com/" target="_blank">Site officiel UEFA ↗</a>
+    </div>
+    <div class="match">
+      <h3>Ligue 1</h3>
+      <a class="official" href="https://ligue1.com/" target="_blank">Site officiel Ligue 1 ↗</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  FOOTBALL LIVE 976 © 2026 – Espace privé
+</footer>
+
+<script>
+  function showTab(id, button) {
+    document.querySelectorAll('main section').forEach(section => {
+      section.classList.add('hidden');
+    });
+    document.getElementById(id).classList.remove('hidden');
+
+    document.querySelectorAll('nav button').forEach(btn => {
+      btn.classList.remove('active');
+    });
+    button.classList.add('active');
+  }
+
+  const matches = [
+    {competition:"Ligue des champions", home:"Équipe 1", away:"Équipe 2", score:"À venir", status:"Exemple de match"},
+    {competition:"Ligue 1", home:"Équipe 3", away:"Équipe 4", score:"À venir", status:"Exemple de match"},
+    {competition:"Liga", home:"Équipe 5", away:"Équipe 6", score:"À venir", status:"Exemple de match"}
+  ];
+
+  document.getElementById("matchList").innerHTML = matches.map(match => `
+    <div class="match">
+      <div class="competition">${match.competition}</div>
+      <div class="teams">
+        <span>${match.home}</span>
+        <span class="score">${match.score}</span>
+        <span>${match.away}</span>
+      </div>
+      <div class="status">${match.status}</div>
+    </div>
+  `).join("");
+</script>
+
+</body>
+</html>
