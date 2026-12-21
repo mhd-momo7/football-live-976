@@ -2,88 +2,198 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Football Live 976</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #080e19;
-      color: white;
-    }
-    header {
-      padding: 22px 16px;
-      background: #101c30;
-      border-bottom: 2px solid #20d68a;
-      text-align: center;
-    }
-    header h1 { margin: 0; color: #20d68a; }
-    header p { color: #aab8ca; }
-    nav {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding: 15px;
-      background: #111b2b;
-    }
-    button {
-      padding: 11px 16px;
-      border: 0;
-      border-radius: 8px;
-      background: #203047;
-      color: white;
-      cursor: pointer;
-    }
-    button.active, button:hover {
-      background: #20b879;
-      color: #06140e;
-    }
-    main {
-      max-width: 850px;
-      margin: auto;
-      padding: 20px;
-    }
-    .welcome {
-      background: linear-gradient(135deg,#123b35,#17253d);
-      padding: 24px;
-      border-radius: 14px;
-      margin-bottom: 22px;
-    }
-    .match {
-      background: #142137;
-      padding: 18px;
-      border-radius: 12px;
-      margin: 12px 0;
-      border: 1px solid #293a52;
-    }
-    .competition { color: #20d68a; font-size: 13px; }
-    .teams {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin: 15px 0;
-      font-weight: bold;
-    }
-    .score { font-size: 20px; color: #20d68a; }
-    .status { color: #aab8ca; font-size: 13px; }
-    .official {
-      display: inline-block;
-      margin-top: 10px;
-      color: #20d68a;
-      text-decoration: none;
-    }
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #8b9bb1;
-    }
-    .hidden { display: none; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080e19">
+<title>Football Live 976 - Le football partout</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #080e19;
+  color: white;
+  min-height: 100vh;
+}
+
+header {
+  background: #101b2c;
+  border-bottom: 3px solid #20e66b;
+  padding: 25px 15px;
+  text-align: center;
+}
+
+header h1 {
+  color: #20e66b;
+  font-size: 30px;
+}
+
+header p {
+  margin-top: 10px;
+  color: #cbd5e1;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 18px 10px;
+  background: #111d30;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+nav button {
+  background: #24334b;
+  border: none;
+  padding: 12px 19px;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+nav button:hover,
+nav button.active {
+  background: #20e66b;
+  color: #07120b;
+}
+
+.container {
+  width: 92%;
+  max-width: 1000px;
+  margin: 30px auto;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.welcome {
+  background: linear-gradient(120deg, #123c2a, #15243b);
+  padding: 35px 20px;
+  border-radius: 15px;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.welcome h2 {
+  color: #20e66b;
+  margin-bottom: 15px;
+  font-size: 27px;
+}
+
+.welcome p {
+  line-height: 1.7;
+  color: #e2e8f0;
+}
+
+h2.section-title {
+  color: #20e66b;
+  margin-bottom: 20px;
+}
+
+.card {
+  background: #142238;
+  border: 1px solid #263b55;
+  padding: 22px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+}
+
+.card h3 {
+  margin-bottom: 12px;
+  font-size: 20px;
+}
+
+.card p {
+  color: #cbd5e1;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.tag {
+  display: inline-block;
+  background: #193d2b;
+  color: #20e66b;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.link {
+  display: inline-block;
+  background: #20e66b;
+  color: #07120b;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 11px 16px;
+  border-radius: 7px;
+  margin: 5px 5px 5px 0;
+}
+
+.link:hover {
+  background: #12c85a;
+}
+
+.official {
+  background: #253b58;
+  color: white;
+}
+
+.notice {
+  background: #273248;
+  border-left: 4px solid #20e66b;
+  padding: 15px;
+  border-radius: 7px;
+  color: #cbd5e1;
+  line-height: 1.6;
+  margin-top: 20px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px 10px;
+  margin-top: 50px;
+  background: #101b2c;
+  color: #9ca3af;
+  line-height: 1.8;
+  font-size: 13px;
+}
+
+@media(max-width: 600px) {
+  header h1 {
+    font-size: 24px;
+  }
+
+  nav {
+    gap: 6px;
+  }
+
+  nav button {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .welcome h2 {
+    font-size: 22px;
+  }
+}
+</style>
 </head>
+
 <body>
 
 <header>
@@ -92,82 +202,213 @@
 </header>
 
 <nav>
-  <button class="active" onclick="showTab('accueil',this)">Accueil</button>
-  <button onclick="showTab('matchs',this)">Matchs</button>
-  <button onclick="showTab('competitions',this)">Compétitions</button>
-  <button onclick="showTab('direct',this)">Direct</button>
+  <button class="active" onclick="showPage('accueil',this)">Accueil</button>
+  <button onclick="showPage('matchs',this)">Matchs</button>
+  <button onclick="showPage('competitions',this)">Compétitions</button>
+  <button onclick="showPage('direct',this)">Direct</button>
 </nav>
 
-<main>
-  <section id="accueil">
+<main class="container">
+
+  <!-- ACCUEIL -->
+  <section id="accueil" class="page active">
+
     <div class="welcome">
       <h2>Bienvenue sur Football Live 976</h2>
-      <p>Retrouve les grandes compétitions européennes au même endroit.</p>
+      <p>
+        Retrouve les grandes compétitions européennes
+        au même endroit.
+      </p>
       <p>🏆 Ligue des champions · Ligue 1 · Liga</p>
     </div>
-    <h2>⚽ Ton espace football</h2>
-    <p>Consulte les matchs, les résultats et les informations football.</p>
-  </section>
 
-  <section id="matchs" class="hidden">
-    <h2>📅 Les matchs</h2>
-    <div id="matchList"></div>
-  </section>
+    <h2 class="section-title">⚽ Ton espace football</h2>
 
-  <section id="competitions" class="hidden">
-    <h2>🏆 Compétitions</h2>
-    <div class="match">🇪🇺 Ligue des champions</div>
-    <div class="match">🇫🇷 Ligue 1</div>
-    <div class="match">🇪🇸 Liga espagnole</div>
-  </section>
-
-  <section id="direct" class="hidden">
-    <h2>📺 Retransmissions officielles</h2>
-    <div class="match">
-      <h3>UEFA</h3>
-      <a class="official" href="https://www.uefa.com/" target="_blank">Site officiel UEFA ↗</a>
+    <div class="card">
+      <h3>📺 Retransmissions officielles</h3>
+      <p>
+        Accède aux plateformes officielles pour regarder
+        les rencontres en direct.
+      </p>
+      <button class="link" onclick="showPage('direct')">
+        Voir les diffuseurs
+      </button>
     </div>
-    <div class="match">
-      <h3>Ligue 1</h3>
-      <a class="official" href="https://ligue1.com/" target="_blank">Site officiel Ligue 1 ↗</a>
+
+    <div class="card">
+      <h3>🏆 Les compétitions</h3>
+      <p>
+        Retrouve les principaux championnats et compétitions
+        européennes.
+      </p>
+      <button class="link" onclick="showPage('competitions')">
+        Découvrir
+      </button>
     </div>
+
   </section>
+
+  <!-- MATCHS -->
+  <section id="matchs" class="page">
+
+    <h2 class="section-title">⚽ Matchs</h2>
+
+    <div class="card">
+      <h3>📅 Programme des rencontres</h3>
+      <p>
+        Consulte les prochains matchs, les horaires,
+        les résultats et les informations officielles.
+      </p>
+      <a class="link official"
+         href="https://www.uefa.com/uefachampionsleague/fixtures-results/"
+         target="_blank" rel="noopener noreferrer">
+        Matchs UEFA
+      </a>
+      <a class="link official"
+         href="https://www.ligue1.com/"
+         target="_blank" rel="noopener noreferrer">
+        Matchs Ligue 1
+      </a>
+      <a class="link official"
+         href="https://www.laliga.com/"
+         target="_blank" rel="noopener noreferrer">
+        Matchs Liga
+      </a>
+    </div>
+
+    <div class="notice">
+      Les programmes et résultats sont consultables
+      auprès des sites officiels des compétitions.
+    </div>
+
+  </section>
+
+  <!-- COMPETITIONS -->
+  <section id="competitions" class="page">
+
+    <h2 class="section-title">🏆 Compétitions</h2>
+
+    <div class="card">
+      <span class="tag">EUROPE</span>
+      <h3>🏆 Ligue des champions</h3>
+      <p>La plus grande compétition européenne des clubs.</p>
+      <a class="link official"
+         href="https://www.uefa.com/uefachampionsleague/"
+         target="_blank" rel="noopener noreferrer">
+        Site officiel UEFA ↗
+      </a>
+    </div>
+
+    <div class="card">
+      <span class="tag">FRANCE</span>
+      <h3>🇫🇷 Ligue 1</h3>
+      <p>Retrouve le championnat français.</p>
+      <a class="link official"
+         href="https://www.ligue1.com/"
+         target="_blank" rel="noopener noreferrer">
+        Site officiel Ligue 1 ↗
+      </a>
+    </div>
+
+    <div class="card">
+      <span class="tag">ESPAGNE</span>
+      <h3>🇪🇸 Liga espagnole</h3>
+      <p>Retrouve les grands clubs du championnat espagnol.</p>
+      <a class="link official"
+         href="https://www.laliga.com/"
+         target="_blank" rel="noopener noreferrer">
+        Site officiel Liga ↗
+      </a>
+    </div>
+
+  </section>
+
+  <!-- DIRECT -->
+  <section id="direct" class="page">
+
+    <h2 class="section-title">📺 Retransmissions officielles</h2>
+
+    <div class="card">
+      <span class="tag">LIGUE DES CHAMPIONS</span>
+      <h3>🏆 UEFA</h3>
+      <p>Diffuseur officiel en France : CANAL+.</p>
+      <a class="link"
+         href="https://www.canalplus.com/"
+         target="_blank" rel="noopener noreferrer">
+        Regarder sur CANAL+ ↗
+      </a>
+    </div>
+
+    <div class="card">
+      <span class="tag">LIGUE 1</span>
+      <h3>🇫🇷 Ligue 1</h3>
+      <p>Diffuseur officiel : Ligue 1+.</p>
+      <a class="link"
+         href="https://www.ligue1plus.fr/"
+         target="_blank" rel="noopener noreferrer">
+        Regarder sur Ligue 1+ ↗
+      </a>
+    </div>
+
+    <div class="card">
+      <span class="tag">LIGA ESPAGNOLE</span>
+      <h3>🇪🇸 Liga</h3>
+      <p>Diffuseurs en France : DAZN et Disney+.</p>
+      <a class="link"
+         href="https://www.dazn.com/fr-FR/home"
+         target="_blank" rel="noopener noreferrer">
+        Regarder sur DAZN ↗
+      </a>
+      <a class="link"
+         href="https://www.disneyplus.com/fr-fr"
+         target="_blank" rel="noopener noreferrer">
+        Regarder sur Disney+ ↗
+      </a>
+    </div>
+
+    <div class="notice">
+      🔒 Football Live 976 est un portail d'accès aux
+      diffuseurs officiels. Les vidéos sont hébergées
+      et diffusées uniquement par les plateformes
+      détentrices des droits.
+      Un abonnement peut être nécessaire.
+    </div>
+
+  </section>
+
 </main>
 
 <footer>
-  FOOTBALL LIVE 976 © 2026 – Espace privé
+  ⚽ FOOTBALL LIVE 976 © 2026<br>
+  Espace privé de football – Mayotte 🇾🇹<br>
+  Portail indépendant, non affilié aux diffuseurs.
 </footer>
 
 <script>
-  function showTab(id, button) {
-    document.querySelectorAll('main section').forEach(section => {
-      section.classList.add('hidden');
-    });
-    document.getElementById(id).classList.remove('hidden');
+function showPage(pageId, button) {
 
-    document.querySelectorAll('nav button').forEach(btn => {
-      btn.classList.remove('active');
-    });
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  document.getElementById(pageId).classList.add('active');
+
+  document.querySelectorAll('nav button').forEach(btn => {
+    btn.classList.remove('active');
+  });
+
+  if (button) {
     button.classList.add('active');
+  } else {
+    document.querySelectorAll('nav button').forEach(btn => {
+      if (btn.getAttribute('onclick').includes(pageId)) {
+        btn.classList.add('active');
+      }
+    });
   }
 
-  const matches = [
-    {competition:"Ligue des champions", home:"Équipe 1", away:"Équipe 2", score:"À venir", status:"Exemple de match"},
-    {competition:"Ligue 1", home:"Équipe 3", away:"Équipe 4", score:"À venir", status:"Exemple de match"},
-    {competition:"Liga", home:"Équipe 5", away:"Équipe 6", score:"À venir", status:"Exemple de match"}
-  ];
-
-  document.getElementById("matchList").innerHTML = matches.map(match => `
-    <div class="match">
-      <div class="competition">${match.competition}</div>
-      <div class="teams">
-        <span>${match.home}</span>
-        <span class="score">${match.score}</span>
-        <span>${match.away}</span>
-      </div>
-      <div class="status">${match.status}</div>
-    </div>
-  `).join("");
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
 </script>
 
 </body>
